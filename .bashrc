@@ -18,7 +18,6 @@ _load_if_missing()
 }
 _pathadd /usr/sbin
 _pathadd /usr/local/sbin
-_pathadd ~/.local/bin
 _pathadd ~/.cargo/bin
 export GOROOT=~/.goroot
 export GOPATH=~/.gopath
@@ -30,6 +29,7 @@ _pathadd ~/.deno/bin
 _pathadd ~/dotfiles/bin
 _load_if_missing .opam ~/.opam/opam-init/init.sh
 _load_if_missing .ghcup ~/.ghcup/env
+_pathadd ~/.local/bin
 
 export DISPLAY
 if [[ -r ~/dotfiles/inputrc ]]; then
@@ -206,10 +206,7 @@ _comp_copy()
 	$(awk '{$NF="'$destcmd'"; print}' <<<$spec)
 	$(awk '{print $(NF-1)}' <<<$spec) "$@"
 }
-_comp_copy_ssh()
-{
-	_comp_copy ssh "$@"
-}
+_comp_copy_ssh() { _comp_copy ssh "$@"; }
 complete -F _comp_copy_ssh tryssh
 complete -c realwhich
 _comp_kconfig_make()

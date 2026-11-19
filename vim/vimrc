@@ -7,6 +7,7 @@ se belloff=backspace,cursor,error,showmatch,esc visualbell
 se showbreak= breakindent breakindentopt=shift:2 cpoptions+=n
 se ignorecase smartcase
 se casemap=keepascii
+se cedit=^O
 se clipboard=
 se colorcolumn=+1
 se completeopt=menu,menuone,preview
@@ -138,13 +139,30 @@ ino <C-U> <C-G>u<C-U>
 
 cno <Left> <Space><BS><Left>
 cno <Right> <Space><BS><Right>
+cno <C-F> <Space><BS><Right>
+cno <C-B> <Space><BS><Left>
 cno <C-P> <Up>
 cno <C-N> <Down>
 cno <Up> <C-P>
 cno <Down> <C-N>
 cno <C-A> <Home>
-" cno <C-O>
-" cno <C-B>
+fu! s:Transpose()
+	let line = getcmdline()
+	let pos = getcmdpos() - 1
+	let after = strpart(line, pos)
+	let before = strpart(line, 0, pos)
+	if after ==# ""
+		return slice(before, 0, -2) .. slice(before, -1) .. slice(before, -2, -1)
+	elseif before ==# ""
+		return after
+	else
+		let c = slice(after, 0, 1)
+		call setcmdpos(pos + strlen(c) + 1)
+		return slice(before, 0, -1) .. c .. slice(before, -1) .. slice(after, 1)
+	endif
+endfu
+cno <C-T> <C-\>e<SID>Transpose()<CR>
+cno <C-K> <C-\>e(strpart(getcmdline(), 0, getcmdpos() - 1))<CR>
 
 fu! s:FixWhitespace(line1, line2)
 	let l:save_cursor = getcurpos()
