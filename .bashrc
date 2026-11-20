@@ -162,9 +162,6 @@ alias la='ls -A'
 alias ll='ls -alhF'
 alias manless='man -P less'
 alias rm='rm -i'
-alias scheme='scheme --eehistory ~/.local/state/chez_history ~/dotfiles/chezrc.ss'
-alias sush='sudo --preserve-env=HOME $BASH --rcfile ~/.bashrc'
-alias tm='tmux new -ADX'
 alias l. &>/dev/null && unalias l.
 l.() ( cd -- "${1:-.}"; ls -d .*; )
 e() { open "${@:-.}" &>/dev/null; }
@@ -172,6 +169,8 @@ mkcd() { mkdir -- "$1"; cd -- "$1"; }
 cdd() { cd -- "$(dirname -- "$1")"; }
 realfile() { realpath -- "$(command -v -- "$1")"; }
 rm_rfchmod() { chmod -R 700 -- "$@"; rm -rf -- "$@"; }
+sush() { sudo --preserve-env=HOME $BASH --rcfile ~/.bashrc; }
+tm() { tmux new -ADX ${1:+-s "$1"}; }
 rgall() { command rg --no-messages --hidden --no-ignore -g!tags -g!tags.x86 -g!tags.arm64 -g!tags~ -g!.git/ "$@"; }
 rg() { rgall --ignore -g!/po/*.po -g!/Documentation/translations "$@"; }
 _rg_arch() { rg $(find arch/ -mindepth 1 -maxdepth 1 -type d -printf '-g!%f/ ' | sed -E 's:-g!('"$1"')/ ::') "${@:2}"; }
@@ -208,7 +207,7 @@ _comp_copy()
 }
 _comp_copy_ssh() { _comp_copy ssh "$@"; }
 complete -F _comp_copy_ssh tryssh
-complete -c realwhich
+complete -c realfile
 _comp_kconfig_make()
 {
 	if [[ -r scripts/bash-completion/make ]]; then
@@ -222,7 +221,8 @@ complete -F _comp_kconfig_make make
 
 _load_if_readable ~/.localbashrc.bash
 
-if [[ -z ${_nomx:-} && -z ${TMUX:-} && -z ${SUDO_USER:-} && -z $(tmux lsc 2>/dev/null) ]]; then
+if [[ -z ${_nomx:-} && -t 0 && -t 1 && -z ${TMUX:-} && -z ${SUDO_USER:-} && $TERM != dumb ]] \
+	&& command -v tmux >/dev/null && [[ -z $(tmux lsc 2>/dev/null) ]]; then
 	tmux new -A
 fi
 true

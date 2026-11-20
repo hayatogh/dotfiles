@@ -7,4 +7,4 @@ date_to_epoch()
 }
 
 (($# == 2)) || exit 3
-timespan "$(date_to_epoch "$2")" - "$(date_to_epoch "$1")"
+exec timespan "$(date_to_epoch "$2")" - "$(date_to_epoch "$1")"

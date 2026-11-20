@@ -137,10 +137,10 @@ nno g/ /\<\><Left><Left>
 
 ino <C-U> <C-G>u<C-U>
 
-cno <Left> <Space><BS><Left>
-cno <Right> <Space><BS><Right>
-cno <C-F> <Space><BS><Right>
-cno <C-B> <Space><BS><Left>
+cno <expr> <Left>  wildmenumode() ? "\<C-Y>\<Left>"  : "\<Left>"
+cno <expr> <Right> wildmenumode() ? "\<C-Y>\<Right>" : "\<Right>"
+cno <expr> <C-F>  wildmenumode() ? "\<C-Y>\<Left>"  : "\<Left>"
+cno <expr> <C-B> wildmenumode() ? "\<C-Y>\<Right>" : "\<Right>"
 cno <C-P> <Up>
 cno <C-N> <Down>
 cno <Up> <C-P>
@@ -488,6 +488,7 @@ com! -nargs=* -complete=customlist,<SID>GitComp Git call <SID>Command(1, 1, 0, 0
 com! -nargs=* -complete=customlist,<SID>GitComp Gitpager call <SID>Command(1, 1, 0, 0, ['git', <f-args>])
 com! -nargs=* -complete=customlist,<SID>MakeComp Make call <SID>Command(1, 0, 0, 0, ['make', <f-args>])
 nno <Leader>m <Cmd>Make<CR>
+com! -nargs=1 Cap call <SID>Command(1, 1, 0, 0, ['tmux', 'capturep', '-peJt', <f-args>])
 
 " excommand
 com! DiffOrig vert new | se bt=nofile | r ++edit # | 0d_ | difft | winc p | difft
