@@ -774,6 +774,7 @@ aug vimrc
 	au BufNewFile *.go,*.pl,*.py,*.sh call <SID>Template()
 	au BufNewFile,BufRead * if &ft ==# 'asm' | se ft=gas | endif
 	au BufNewFile,BufRead * if &ft ==# 'diff' | se ft=git | endif
+	au BufNewFile,BufRead *.ms if &ft ==# 'xmath' | se ft=scheme | endif
 	au BufNewFile,BufRead * if &ft ==# 'mail' | se ft=gitsendemail | endif
 	au BufNewFile,BufRead */git/config,*.gitconfig se ft=gitconfig
 	au BufNewFile,BufRead dircolors se ft=dircolors

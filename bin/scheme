@@ -1,16 +1,20 @@
 #!/bin/bash
 set -euo pipefail
 
-found=
-for arg in "$@"; do
-	[[ $arg == -- ]] && break
-	if [[ $arg == --script || $arg == --program ]]; then
-		found=1
-		break
-	fi
-done
+ee=1
+if [[ ! -t 0 || ! -t 1 ]]; then
+	ee=0
+else
+	for arg in "$@"; do
+		[[ $arg == -- ]] && break
+		if [[ $arg == --script || $arg == --program ]]; then
+			ee=0
+			break
+		fi
+	done
+fi
 
-if [[ -t 0 && -t 1 && -z $found ]]; then
+if ((ee)); then
 	set -- --eehistory ~/.local/state/chez_history ~/dotfiles/chezrc.ss "$@"
 fi
 exec /usr/bin/chezscheme "$@"
