@@ -35,9 +35,7 @@ export DISPLAY
 if [[ -r ~/dotfiles/inputrc ]]; then
 	export INPUTRC=~/dotfiles/inputrc
 fi
-if [[ $LANG =~ ^ja_JP\.(utf|UTF-)8$ ]]; then
-	LANG=C.utf8
-fi
+export LANG=C.utf8
 export LESS=-RiWM
 if [[ -z ${LESSOPEN:-} ]] && type lesspipe &>/dev/null; then
 	eval "$(lesspipe)"
