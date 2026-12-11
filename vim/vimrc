@@ -88,16 +88,7 @@ let g:tex_flavor = 'latex'
 let g:vim_indent_cont = &tabstop
 let g:vim_json_conceal = 0
 
-fu! g:Passthrough(seq)
-	return "\ePtmux;" .. substitute(a:seq, "\e", "\e\e", 'g') .. "\e\\"
-endfu
-if !exists('$TMUX')
-	fu! g:Passthrough(seq)
-		return a:seq
-	endfu
-endif
-
-fu! s:CopyOSC52(list)
+fu! g:CopyOSC52(list)
 	call echoraw("\e]52;c;" .. base64_encode(str2blob(a:list)) .. "\x7")
 endfu
 
@@ -205,7 +196,7 @@ fu! s:Search(zero)
 	endif
 	call histadd('/', l:pat)
 	let @/=l:pat
-	call <SID>CopyOSC52([l:cword])
+	call g:CopyOSC52([l:cword])
 	return "\"_yiw\<BS>\<C-\>\<C-N>n"
 endfu
 nno <expr> *  <SID>Search(0)
@@ -229,7 +220,7 @@ fu! s:Getfname()
 	let l:fname = bufname() .. ':' .. getcurpos()[1]
 	sil! let @* = l:fname
 	sil! let @+ = l:fname
-	call <SID>CopyOSC52([l:fname])
+	call g:CopyOSC52([l:fname])
 	return l:fname
 endfu
 com! Getfname echo <SID>Getfname()
@@ -600,7 +591,7 @@ com! Togglestatuslinecharhex let g:slcstate = !g:slcstate
 
 fu! s:CopyUnnamed()
 	if v:event.regname ==# ''
-		call <SID>CopyOSC52(v:event.regcontents)
+		call g:CopyOSC52(v:event.regcontents)
 	endif
 endfu
 
