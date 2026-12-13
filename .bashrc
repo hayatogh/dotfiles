@@ -158,6 +158,7 @@ alias grep='grep --color'
 alias ls='ls --color=auto'
 alias la='ls -A'
 alias ll='ls -alhF'
+alias man7='man -M ~/src/man-pages:~/src/man-pages-posix/man-pages-posix-2017'
 alias manless='man -P less'
 alias rm='rm -i'
 alias l. &>/dev/null && unalias l.

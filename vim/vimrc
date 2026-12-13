@@ -598,7 +598,7 @@ endfu
 let s:ignore_lastline = {'gitcommit': '', 'hgcommit': '', 'cvs': '', 'svn': ''}
 fu! s:GoToLastLine()
 	if line('''"') <= line('$') && !has_key(s:ignore_lastline, &ft)
-		norm! g`"
+		sil! norm! g`"
 	endif
 endfu
 
