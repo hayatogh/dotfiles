@@ -670,6 +670,7 @@ let g:ale_fixers = {
 	"\ 'c'         : ['clang-format'],
 	"\ 'cpp'       : ['clang-format'],
 	\ 'go'        : ['gofmt', 'goimports'],
+	\ 'javascript': [],
 	\ 'ocaml'     : ['ocamlformat'],
 	\ 'python'    : ['ruff', 'ruff_format'],
 	\ 'rust'      : ['rustfmt'],
