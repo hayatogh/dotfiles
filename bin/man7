@@ -1,0 +1,31 @@
+#!/bin/bash
+set -euo pipefail
+
+src=~/src
+linux=$src/man-pages
+posix=$src/man-pages-posix
+posix_dir=man-pages-posix-2017
+remote_base=https://kernel.googlesource.com/pub/scm/docs/man-pages
+
+pull()
+{
+	local path=$1 update=$2
+	if [[ ! -d $path ]]; then
+		git clone --depth 1 -- "$remote_base/$(basename -- "$path")" $path
+	elif ((update)); then
+		git -C $path pull
+	fi
+}
+
+update=0
+if [[ ${1:-} == --update ]]; then
+	update=1
+fi
+
+pull $linux $update
+pull $posix $update
+if ((update)); then
+	exit
+fi
+
+exec man -M $linux:$posix/$posix_dir "$@"
