@@ -1,6 +1,9 @@
 #!/bin/bash
 
-alias rpmc='rpm -qp --changelog'
+rpmc()
+{
+	rpm -qp --changelog "$@"
+}
 
 rpmt()
 {

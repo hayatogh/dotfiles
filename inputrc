@@ -32,6 +32,10 @@ set visible-stats on
 "\eB": vi-backward-bigword
 "\C-xE": vi-end-bigword
 "\eE": "\C-xE\C-f"
+"\C-xf": vi-char-search
+"\C-xF": vi-char-search
+"\e;": vi-char-search
+"\e,": vi-char-search
 "\ec": insert-comment
 $if Bash
 	"\C-x\C-n": shell-expand-line

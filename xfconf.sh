@@ -8,20 +8,25 @@ xfconf-query -c xfce4-appfinder -p /close-on-focus-lost -s true -nt bool
 # Hide desktop icons
 xfconf-query -c xfce4-desktop -p /desktop-icons/style -s 0 -nt int
 
-xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Primary><Alt>b' -s 'exo-open --launch WebBrowser' -nt string
-xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Primary><Alt>v' -s 'xfce4-clipman-history' -nt string
+# Remove thunar xflock4 TerminalEmulator
+xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Primary><Alt>f' -rR
+xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Primary><Alt>l' -rR
+xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Primary><Alt>t' -rR
+xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Super>b' -s 'exo-open --launch WebBrowser' -nt string
+xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Super>l' -s 'xflock4' -nt string
+xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Super>t' -s 'exo-open --launch TerminalEmulator' -nt string
+xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Super>v' -s 'xfce4-popup-clipman' -nt string
 
 xfconf-query -c xfce4-notifyd -p /do-slideout -s true -nt bool
 xfconf-query -c xfce4-notifyd -p /expire-timeout -s 5 -nt int
 xfconf-query -c xfce4-notifyd -p /notify-location -s bottom-right -nt string
 
-# Mouse selection can also be pasted as stack top
-xfconf-query -c xfce4-panel -p /plugins/clipman/settings/add-primary-clipboard -s true -nt bool
 # Save mouse selection in history (Default is true, diffrent from web document)
 xfconf-query -c xfce4-panel -p /plugins/clipman/settings/history-ignore-primary-clipboard -s false -nt bool
 xfconf-query -c xfce4-panel -p /plugins/clipman/settings/max-images-in-history -s 3 -nt uint
-# Paste when pick history
+# Paste with Shift+Insert when pick history
 xfconf-query -c xfce4-panel -p /plugins/clipman/tweaks/paste-on-activate -s 2 -nt uint
+xfconf-query -c xfce4-panel -p /plugins/clipman/tweaks/popup-at-pointer -s true -nt bool
 
 # Bottom blue from palette
 xfconf-query -c xfce4-terminal -p /color-cursor -s '#1a1a5f5fb4b4' -nt string
@@ -32,6 +37,11 @@ xfconf-query -c xfce4-terminal -p /misc-copy-on-select -s true -nt bool
 xfconf-query -c xfce4-terminal -p /misc-default-geometry -s 105x47 -nt string
 xfconf-query -c xfce4-terminal -p /scrolling-bar -s TERMINAL_SCROLLBAR_NONE -nt string
 xfconf-query -c xfce4-terminal -p /text-blink-mode -s TERMINAL_TEXT_BLINK_MODE_NEVER -nt string
+# Xfce terminal keybind
+mkdir -p ~/.config/xfce4/terminal
+cat >>~/.config/xfce4/terminal/accels.scm <<EOF
+(gtk_accel_path "<Actions>/terminal-window/paste-alt" "<Shift>Insert")
+EOF
 
 xfconf-query -c xfwm4 -p /general/theme -s Default-hdpi -nt string
 # Focus follow mouse
