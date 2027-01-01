@@ -38,7 +38,7 @@ def configure(repl):
         'c-d',
         filter=~sidebar_visible
         & has_focus(DEFAULT_BUFFER)
-        & Condition(lambda: get_app().current_buffer.text),
+        & Condition(lambda: bool(get_app().current_buffer.text)),
     )
     def _(event):
         b = event.current_buffer
@@ -55,7 +55,7 @@ def configure(repl):
         & (vi_insert_mode | emacs_insert_mode)
         & has_focus(DEFAULT_BUFFER)
         & ~is_multiline
-        & Condition(lambda: get_app().current_buffer.document.current_char),
+        & Condition(lambda: bool(get_app().current_buffer.document.current_char)),
     )
     def _(event):
         event.current_buffer.insert_text('\n')
