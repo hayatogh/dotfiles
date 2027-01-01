@@ -3,6 +3,9 @@ Include localssh.conf
 Host gh
 	User git
 	HostName github.com
+Host gist
+	User git
+	HostName gist.github.com
 Host bb
 	User git
 	HostName bitbucket.org

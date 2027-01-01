@@ -7,7 +7,7 @@ move_tags()
 	for side in l r; do
 		for t in tags{,.x86,.arm64}; do
 			src=${!side}/$t
-			dest=$d/${side}_$t
+			dest=$tmpdir/${side}_$t
 			if [[ $action == undo ]]; then
 				tmp=$src
 				src=$dest
@@ -20,15 +20,43 @@ move_tags()
 	done
 }
 
-(($# == 2)) || exit 3
-l=$1 r=$2
-d=$(mktemp -d ./tags.XXXXXXXXXXXX) || exit 3
+l= r=
+option_end=
+for arg; do
+	case $option_end$arg in
+	--)
+		option_end=1;;
+	-?*)
+		;;
+	*)
+		if [[ -z $l ]]; then
+			l=$arg
+		elif [[ -z $r ]]; then
+			r=$arg
+		else
+			echo >&2 "$0: extra operand '$arg'"
+			exit 3
+		fi
+		;;
+	esac
+done
+if [[ -z $l || -z $r ]]; then
+	echo >&2 "$0: missing operand"
+	exit 3
+fi
+
+color=
+if [[ -t 1 ]]; then
+	color=' --color'
+fi
+
+tmpdir=$(mktemp -d ./tags.XXXXXXXXXXXX) || exit 3
 
 trap '
 move_tags undo
-rmdir -- "$d"
+rmdir -- "$tmpdir"
 ' EXIT
 
 move_tags
 
-diff -Nurp -- "$l" "$r"
+diff -Nurp$color "$@"

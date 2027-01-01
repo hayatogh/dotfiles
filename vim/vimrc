@@ -750,7 +750,7 @@ aug vimrc
 	au FileType ps1 setl expandtab shiftwidth=2
 	au FileType python let b:tempexecute_cmd = executable('uv') ? 'uv run -s'  : 'python3'
 	au FileType python nno <buffer> <Leader>r <Cmd>call <SID>Command(1, 0, 0, 1, [b:tempexecute_cmd, 'TEMPBUF'])<CR>
-	au FileType rust setl textwidth=100
+	au FileType rust setl textwidth=100 keywordprg=:ALEGoToDefinition\ -split
 	au FileType rust nno <buffer> <Leader>t <Cmd>call <SID>Command(1, 0, 0, 0, ['cargo', 'test'])<CR>
 	au FileType rust nno <buffer> <Leader>r <Cmd>call <SID>Command(1, 0, 0, 0, ['cargo', 'run'])<CR>
 	au FileType scheme setl expandtab shiftwidth=2 lispwords+=syntax-case,with-syntax lispoptions=expr:1 indentexpr=lispindent('.')
